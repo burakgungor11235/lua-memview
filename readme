@@ -1,0 +1,40 @@
+Memview fork for Lua 5.1.5  
+
+This is a fork of Lua 5.1 with memory inspection features.
+
+Usage: 
+
+    local mv = require("memview")
+
+Functions: 
+
+mv.summary()
+	Returns a table with memory statistics:
+	totalbytes, calculated, estimate, gcthreshold, gcstate,
+	strings, userdata, upvals, functions, tables, threads, protos, totalobjects
+
+mv.objects()
+    Returns an array of all garbage collected objects.
+    Each object has: type, address, size, marked
+
+mv.full()
+    Returns an array of all garbage collected objects with detailed info.
+    Includes type-specific fields like sizearray, sizenode, value, etc.
+
+mv.sizeof(value)
+    Returns the memory size of a Lua value in bytes.
+    Supports: nil, number, boolean, string, table, function, thread, userdata
+
+Example
+
+    local mv = require("memview")
+
+    local t = {}
+    for i = 1, 100 do t[i] = i end
+
+    print(mv.summary().totalbytes)
+    print(mv.sizeof(t))
+    print(mv.sizeof("hello"))
+
+
+Feel free to tell me where I went wrong! :D 
